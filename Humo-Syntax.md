@@ -1,4 +1,4 @@
-#summary Humo syntax
+# Humo syntax
 
 = Language operations =
 
