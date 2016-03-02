@@ -8,12 +8,10 @@ There are only two operations in Humo language:
 
 ### Production definition
 
-----
-Defining a production p1 with value v1
-<code language="js">
+#### Defining a production p1 with value v1
+` groovy
 p1{v1}
-</code>
-----
+`
 
 Production values may contain other production definitions inside.
 
