@@ -9,9 +9,9 @@ There are only two operations in Humo language:
 ### Production definition
 
 #### Defining a production p1 with value v1
-` groovy
+``` groovy
 p1{v1}
-`
+```
 
 Production values may contain other production definitions inside.
 
