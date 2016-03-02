@@ -1,12 +1,12 @@
 # Humo syntax
 
-= Language operations =
+### Language operations
 
 There are only two operations in Humo language:
  # Production definition
  # Production substitution 
 
- *===Production definition===
+### Production definition
 
 ----
 Defining a production p1 with value v1
