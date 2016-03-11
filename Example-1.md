@@ -14,6 +14,7 @@ run-application
 #field{[do][llar]<*>instance.}
 #this.{[do][llar]<*>instance.}
 #instance-name{#var instance}
+#constructor-parameter {<***>}
 #var {<***>}
 #previous-value-of{<****>}
 #parameter {<*>}
@@ -40,8 +41,8 @@ _]{x_]}
 {
     #method getArea
     {
-        [exec]{#var p1{#this.width}}
-        [exec]{#var p2{#this.length}}
+        [exec]{#constructor-parameter p1{#this.width}}
+        [exec]{#constructor-parameter p2{#this.length}}
         [exec]{#instance-name {mult1}}
         [exec]{#new Multiplier}
         [exec]{#call mult1.multiply}
@@ -85,8 +86,8 @@ _]{x_]}
 
     #method m1
     {
-        [exec]{#var width{10}}
-        [exec]{#var length{20}}
+        [exec]{#constructor-parameter width{10}}
+        [exec]{#constructor-parameter length{20}}
         [exec]{#instance-name {rect1}}
         [exec]{#new Rectangle}
         [exec]{#call rect1.getArea}
@@ -95,8 +96,8 @@ _]{x_]}
 
     #method m2
     {
-        [exec]{#var width{30}}
-        [exec]{#var length{40}}
+        [exec]{#constructor-parameter width{30}}
+        [exec]{#constructor-parameter length{40}}
         [exec]{#instance-name {rect2}}
         [exec]{#new Rectangle}
         [exec]{#call rect2.getArea}
