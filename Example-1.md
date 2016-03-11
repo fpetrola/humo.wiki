@@ -1,4 +1,4 @@
-``` FASM
+``` fasm
 [te{[t}mp]{emp]}
 [exec]{[temp]}
 
