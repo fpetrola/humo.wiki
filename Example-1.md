@@ -2,6 +2,13 @@
 [te{[t}mp]{emp]}
 [exec]{[temp]}
 
+run-application
+{
+    [exec]{#ref instance{main1}}
+    [exec]{new Main}
+    [exec]{$main1.execute}
+}
+
 #class{new}
 #method{[do][llar]<*>instance.}
 #field{[do][llar]<*>instance.}
@@ -15,6 +22,7 @@
 #build-class{<**> instance{<***>instance}}
 #last-result{<**> result}
 #return{<***> result}
+#ref{<*>}
 
 <**{<*}
 <*>{$}
@@ -52,7 +60,7 @@ _]{x_]}
         [exec]{#var first{#this.firstValue}}
         [exec]{#var second{#this.secondValue}}
         [exec]{#var combined{$first [_x_] $second}}
-        [exec]{#return {$combined}}
+        [exec]{#return {#ref combined}}
 
         [exec]{#var first{#previous-value-of first}}
         [exec]{#var second{#previous-value-of second}}
@@ -81,7 +89,7 @@ _]{x_]}
         [exec]{#var instance{rect1}}
         [exec]{#new Rectangle}
         [exec]{#call rect1.getArea}
-        [exec]{$result}
+        [exec]{#last-result}
     }
 
     #method m2
@@ -91,16 +99,11 @@ _]{x_]}
         [exec]{#var instance{rect2}}
         [exec]{#new Rectangle}
         [exec]{#call rect2.getArea}
-        [exec]{$result}
+        [exec]{#last-result}
     }
 
     #build-class
 }
 
-[temp]
-{
-    [exec]{$instance{main1}}
-    [exec]{new Main}
-    [exec]{$main1.execute}
-}
+[exec]{run-application}
 ```
