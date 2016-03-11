@@ -11,8 +11,8 @@
 #parameter{<*>}
 #new{<***>new}
 #call{<**>}
-<process-result>{<**>}
-#finish-class-building{<**> instance:name{<***>instance:name}}
+#process-result{<**>}
+#build-class{<**> instance:name{<***>instance:name}}
 
 <**{<*}
 <*>{$}
@@ -34,13 +34,13 @@ _]{x_]}
 		[exec]{#var instance:name{mult1}}
 		[exec]{#new Multiplier}
 		[exec]{#call mult1.multiply}
-		[exec]{#var area:result{<process-result>multiply:result}}
+		[exec]{#var area:result{#process-result multiply:result}}
 	}
 
 	#field width {#parameter width}
 	#field length {#parameter length}
 	
-	#finish-class-building
+	#build-class
 }
 
 #class Multiplier
@@ -60,7 +60,7 @@ _]{x_]}
 	#field firstValue {#parameter p1}
 	#field secondValue {#parameter p2}
 	
-	#finish-class-building
+	#build-class
 }
 
 
@@ -92,7 +92,7 @@ _]{x_]}
 		[exec]{$area:result}
 	}
 
-	#finish-class-building
+	#build-class
 }
 
 [temp]
