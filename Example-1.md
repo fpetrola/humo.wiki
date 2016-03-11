@@ -25,15 +25,15 @@
 [_x{[_}
 _]{x_]}
 
-#class Rectangle
+@class Rectangle
 {
-	#method getArea
+	@method getArea
 	{
-		[exec]{#var multiplier:p1{#this.width}}
-		[exec]{#var multiplier:p2{#this.length}}
+		[exec]{@var multiplier:p1{#this.width}}
+		[exec]{@var multiplier:p2{#this.length}}
 		[exec]{#var instance:name{mult1}}
-		[exec]{#new Multiplier}
-		[exec]{#call mult1.multiply}
+		[exec]{@new Multiplier}
+		[exec]{@call mult1.multiply}
 		[exec]{#var area:result{<process-result>multiply:result}}
 	}
 
