@@ -29,16 +29,16 @@ _]{x_]}
 {
 	#method getArea
 	{
-		[exec]{#var multiplier:p1{#this.width}}
-		[exec]{#var multiplier:p2{#this.length}}
+		[exec]{#var p1{#this.width}}
+		[exec]{#var p2{#this.length}}
 		[exec]{#var instance:name{mult1}}
 		[exec]{#new Multiplier}
 		[exec]{#call mult1.multiply}
 		[exec]{#var area:result{<process-result>multiply:result}}
 	}
 
-	#field width {#parameter rectangle:width}
-	#field length {#parameter rectangle:length}
+	#field width {#parameter width}
+	#field length {#parameter length}
 	
 	#finish-class-building
 }
@@ -47,18 +47,18 @@ _]{x_]}
 {
 	#method multiply
 	{
-		[exec]{#var multiply:first{#this.firstValue}}
-		[exec]{#var multiply:second{#this.secondValue}}
-		[exec]{#var multiply:combined{$multiply:first [_x_] $multiply:second}}
-		[exec]{#var multiply:result{$multiply:combined}}
+		[exec]{#var first{#this.firstValue}}
+		[exec]{#var second{#this.secondValue}}
+		[exec]{#var combined{$first [_x_] $second}}
+		[exec]{#var multiply:result{$combined}}
 		
-		[exec]{#var multiply:first{#previous-value-of multiply:first}}
-		[exec]{#var multiply:second{#previous-value-of multiply:second}}
-		[exec]{#var multiply:combined{#previous-value-of multiply:combined}}
+		[exec]{#var first{#previous-value-of first}}
+		[exec]{#var second{#previous-value-of second}}
+		[exec]{#var combined{#previous-value-of combined}}
 	}
 
-	#field firstValue {#parameter multiplier:p1}
-	#field secondValue {#parameter multiplier:p2}
+	#field firstValue {#parameter p1}
+	#field secondValue {#parameter p2}
 	
 	#finish-class-building
 }
@@ -74,8 +74,8 @@ _]{x_]}
 
 	#method m1
 	{
-		[exec]{#var rectangle:width{10}}
-		[exec]{#var rectangle:length{20}}
+		[exec]{#var width{10}}
+		[exec]{#var length{20}}
 		[exec]{#var instance:name{rect1}}
 		[exec]{#new Rectangle}
 		[exec]{#call rect1.getArea}
@@ -84,8 +84,8 @@ _]{x_]}
 
 	#method m2
 	{
-		[exec]{#var rectangle:width{30}}
-		[exec]{#var rectangle:length{40}}
+		[exec]{#var width{30}}
+		[exec]{#var length{40}}
 		[exec]{#var instance:name{rect2}}
 		[exec]{#new Rectangle}
 		[exec]{#call rect2.getArea}
