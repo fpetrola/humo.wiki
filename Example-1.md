@@ -25,7 +25,7 @@
 [_x{[_}
 _]{x_]}
 
-@class Rectangle
+class: Rectangle
 {
 	@method getArea
 	{
