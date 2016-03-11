@@ -13,6 +13,7 @@ run-application
 #method{[do][llar]<*>instance.}
 #field{[do][llar]<*>instance.}
 #this.{[do][llar]<*>instance.}
+#instance-name{#var instance}
 #var {<***>}
 #previous-value-of{<****>}
 #parameter {<*>}
@@ -41,7 +42,7 @@ _]{x_]}
     {
         [exec]{#var p1{#this.width}}
         [exec]{#var p2{#this.length}}
-        [exec]{#var instance{mult1}}
+        [exec]{#instance-name {mult1}}
         [exec]{#new Multiplier}
         [exec]{#call mult1.multiply}
         [exec]{#return {#last-result}}
@@ -86,7 +87,7 @@ _]{x_]}
     {
         [exec]{#var width{10}}
         [exec]{#var length{20}}
-        [exec]{#var instance{rect1}}
+        [exec]{#instance-name {rect1}}
         [exec]{#new Rectangle}
         [exec]{#call rect1.getArea}
         [exec]{#last-result}
@@ -96,7 +97,7 @@ _]{x_]}
     {
         [exec]{#var width{30}}
         [exec]{#var length{40}}
-        [exec]{#var instance{rect2}}
+        [exec]{#instance-name {rect2}}
         [exec]{#new Rectangle}
         [exec]{#call rect2.getArea}
         [exec]{#last-result}
