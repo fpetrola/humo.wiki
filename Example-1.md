@@ -2,7 +2,7 @@
 [te{[t}mp]{emp]}
 [exec]{[temp]}
 
-run-application
+run-main-class
 {
     [exec]{#ref instance{main1}}
     [exec]{new Main}
@@ -43,36 +43,36 @@ _]{x_]}
     {
         [exec]{#constructor-parameter p1{#this.width}}
         [exec]{#constructor-parameter p2{#this.length}}
-        [exec]{#instance-name {mult1}}
-        [exec]{#new Multiplier}
-        [exec]{#call mult1.multiply}
+        [exec]{#constructor-parameter operator{[_x_]}}
+        [exec]{#instance-name {solver}}
+        [exec]{#new TableBasedValueSolver}
+        [exec]{#call solver.solve}
         [exec]{#return {#last-result}}
     }
 
     #field width {#parameter width}
     #field length {#parameter length}
-
-    #build-class
 }
 
-#class Multiplier
+#class TableBasedValueSolver
 {
-    #method multiply
+    #method solve
     {
         [exec]{#var first{#this.firstValue}}
         [exec]{#var second{#this.secondValue}}
-        [exec]{#var combined{$first [_x_] $second}}
+        [exec]{#var combined{$first $operator $second}}
+
         [exec]{#return {#ref combined}}
 
-        [exec]{#var first{#previous-value-of first}}
-        [exec]{#var second{#previous-value-of second}}
-        [exec]{#var combined{#previous-value-of combined}}
+	    [exec]{#var first{#previous-value-of first}}
+	    [exec]{#var second{#previous-value-of second}}
+	    [exec]{#var operator{#previous-value-of operator}}
+	    [exec]{#var combined{#previous-value-of combined}}
     }
 
+    #field operator {#parameter operator}
     #field firstValue {#parameter p1}
     #field secondValue {#parameter p2}
-
-    #build-class
 }
 
 
@@ -103,9 +103,7 @@ _]{x_]}
         [exec]{#call rect2.getArea}
         [exec]{#last-result}
     }
-
-    #build-class
 }
 
-[exec]{run-application}
+[exec]{run-main-class}
 ```
