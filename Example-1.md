@@ -1,6 +1,7 @@
 ``` CartoCSS
 [te{[t}mp]{emp]}
 [exec]{[temp]}
+//{[temp]}
 
 run-main-class
 {
@@ -37,6 +38,35 @@ run-main-class
 [_x{[_}
 _]{x_]}
 
+
+#class TableBasedValueSolver
+{
+    #method solve
+    {
+        [exec]{#var first{#this.firstValue}}
+        [exec]{#var second{#this.secondValue}}
+        [exec]{#var combined{$first $operator $second}}
+
+        [exec]{#return {#ref combined}}
+
+        [exec]{#var first{#previous-value-of first}}
+        [exec]{#var second{#previous-value-of second}}
+        [exec]{#var operator{#previous-value-of operator}}
+        [exec]{#var combined{#previous-value-of combined}}
+    }
+
+    #field operator {#parameter operator}
+    #field firstValue {#parameter p1}
+    #field secondValue {#parameter p2}
+}
+
+
+
+//---------------------------------------------------------------------------------{}
+//-------------------- Application code starts here -------------------------------{}
+//---------------------------------------------------------------------------------{}
+
+
 #class Rectangle
 {
     #method getArea
@@ -53,28 +83,6 @@ _]{x_]}
     #field width {#parameter width}
     #field length {#parameter length}
 }
-
-#class TableBasedValueSolver
-{
-    #method solve
-    {
-        [exec]{#var first{#this.firstValue}}
-        [exec]{#var second{#this.secondValue}}
-        [exec]{#var combined{$first $operator $second}}
-
-        [exec]{#return {#ref combined}}
-
-	    [exec]{#var first{#previous-value-of first}}
-	    [exec]{#var second{#previous-value-of second}}
-	    [exec]{#var operator{#previous-value-of operator}}
-	    [exec]{#var combined{#previous-value-of combined}}
-    }
-
-    #field operator {#parameter operator}
-    #field firstValue {#parameter p1}
-    #field secondValue {#parameter p2}
-}
-
 
 #class Main
 {
