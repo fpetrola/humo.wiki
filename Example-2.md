@@ -22,7 +22,7 @@ run-main-class
 #this.{[do][llar]<*>instance.}
 #instance-name{#var instance}
 #constructor-parameter {<***>}
-#method-parameter {<***>}
+#set-method-parameter {<***>}
 #var {<***>}
 #previous-value-of{<****>}
 #use-constructor-parameter {<*>}
@@ -85,15 +85,15 @@ underscore{_}
 //---------------------- Begin of application code -------------------------{}
 //--------------------------------------------------------------------------{}
 
-		<function> 000+ {<**>result{0} <**>carry{0}} 
-		<function> 001+ {<**>result{1} <**>carry{0}} 
-		<function> 010+ {<**>result{1} <**>carry{0}} 
-		<function> 011+ {<**>result{0} <**>carry{1}} 
-		
-		<function> 100+ {<**>result{1} <**>carry{0}}
-		<function> 101+ {<**>result{0} <**>carry{1}}
-		<function> 110+ {<**>result{0} <**>carry{1}}
-		<function> 111+ {<**>result{1} <**>carry{1}}
+        <function> 000+ {<**>result{0} <**>carry{0}}
+        <function> 001+ {<**>result{1} <**>carry{0}}
+        <function> 010+ {<**>result{1} <**>carry{0}}
+        <function> 011+ {<**>result{0} <**>carry{1}}
+
+        <function> 100+ {<**>result{1} <**>carry{0}}
+        <function> 101+ {<**>result{0} <**>carry{1}}
+        <function> 110+ {<**>result{0} <**>carry{1}}
+        <function> 111+ {<**>result{1} <**>carry{1}}
 
 15_-_1{14}
 14_-_1{13}
@@ -151,73 +151,99 @@ false.not {true}
 
 #class Nibble
 {
-	#method setValue
-	{
-		[exec]{#reassign-field value{#use-method-parameter value}}
-	}
+    #method setValue
+    {
+        [exec]{#reassign-field value{#use-method-parameter value}}
+    }
 
-	#method dec
-	{
-		[exec]{#constructor-parameter p1{#this.value}}
-		[exec]{#constructor-parameter p2{1}}
-		[exec]{#constructor-parameter operator{_-_}}
-		[exec]{#instance-name {solver}}
-		[exec]{#new TableBasedValueSolver}
-		[exec]{#call solver.solve}
-		[exec]{#return {#last-result}}
-	}
-	 
-	#method inc
-	{
-		[exec]{#constructor-parameter p1{#this.value}}
-		[exec]{#constructor-parameter p2{1}}
-		[exec]{#constructor-parameter operator{_+_}}
-		[exec]{#instance-name {solver}}
-		[exec]{#new TableBasedValueSolver}
-		[exec]{#call solver.solve}
-		[exec]{#return {#last-result}}
-	}
-	 
-	#method isZero
-	{
-		[exec]{#constructor-parameter p1{#this.value}}
-		[exec]{#constructor-parameter p2{0}}
-		[exec]{#constructor-parameter operator{[_==_]}}
-		[exec]{#instance-name {solver}}
-		[exec]{#new TableBasedValueSolver}
-		[exec]{#call solver.solve}
-		[exec]{#return {#last-result}}
-	}
-	
-	#method getValue
-	{
-		[exec]{#return {#this.value}}
-	}
-	
-	
-	#field value {#use-constructor-parameter value}
+    #method dec
+    {
+        [exec]{#constructor-parameter p1{#this.value}}
+        [exec]{#constructor-parameter p2{1}}
+        [exec]{#constructor-parameter operator{_-_}}
+        [exec]{#instance-name {solver}}
+        [exec]{#new TableBasedValueSolver}
+        [exec]{#call solver.solve}
+        [exec]{#return {#last-result}}
+    }
+
+    #method inc
+    {
+        [exec]{#constructor-parameter p1{#this.value}}
+        [exec]{#constructor-parameter p2{1}}
+        [exec]{#constructor-parameter operator{_+_}}
+        [exec]{#instance-name {solver}}
+        [exec]{#new TableBasedValueSolver}
+        [exec]{#call solver.solve}
+        [exec]{#return {#last-result}}
+    }
+
+    #method isZero
+    {
+        [exec]{#constructor-parameter p1{#this.value}}
+        [exec]{#constructor-parameter p2{0}}
+        [exec]{#constructor-parameter operator{_==_}}
+        [exec]{#instance-name {solver}}
+        [exec]{#new TableBasedValueSolver}
+        [exec]{#call solver.solve}
+        [exec]{#return {#last-result}}
+    }
+
+    #method getValue
+    {
+        [exec]{#return {#this.value}}
+    }
+
+
+    #field value {#use-constructor-parameter value}
 }
 
 
 
 #class While
 {
-	#method true
-	{
+    #method true
+    {
         [exec]{#this.body}
         [exec]{#this.execute}
-	} 
-	
-	#method execute
-	{
-        [exec]{#this.condition}
-        [exec]{<****> result{<***> result}}
-        [exec]{#call result}
-	} 
-	
-    #field body {<**> body}
-    #field condition {<**> condition}
+    }
+
+    #method execute
+    {
+        [exec]{#var a1{#this.template.body}}
+        [exec]{#call a1}
+        [exec]{#var a1{#this.template.condition}}
+        [exec]{#call a1}
+        [exec]{#var b1{#this.}}
+        [exec]{#var b2{#ref b1 $result}}
+        [exec]{#call b2}
+    }
+
+    #field template {#use-constructor-parameter template}
 }
+
+#class MultiplicationWhileTemplate
+{
+  #method condition
+  {
+    [exec]{#var b1{#this.counter.isZero}}
+    [exec]{#call b1}
+    [exec]{#var b2{#last-result.not}}
+    [exec]{#return {#ref b2}}
+  }
+
+  #method body
+  {
+    [exec]{#var b1{#this.counter.dec}}
+    [exec]{#call b1}
+    [exec]{#set-method-parameter value{#last-result}}
+    [exec]{#var c1{#this.counter.setValue}}
+    [exec]{#call c1}
+  }
+
+  #field counter {#use-constructor-parameter counter}
+}
+
 
 #class Main
 {
@@ -227,19 +253,17 @@ false.not {true}
         [exec]{#instance-name {nibble1}}
         [exec]{#new Nibble}
         [exec]{#call nibble1.dec}
-        
-        [exec]{#method-parameter value{#last-result}}
-        [exec]{#call nibble1.setValue}
 
-        [exec]{#call nibble1.dec}
-        [exec]{#last-result}
+        [exec]{#constructor-parameter counter{#ref nibble1}}
+        [exec]{#instance-name {_template1}}
+        [exec]{#new MultiplicationWhileTemplate}
 
-        [exec]{#constructor-parameter body{<****> counter{3}}}
-        [exec]{#constructor-parameter condition{<****> result {<****>counter == 0}}}
+        [exec]{#constructor-parameter template{#ref _template1}}
         [exec]{#instance-name {while1}}
         [exec]{#new While}
         [exec]{#call while1.execute}
-        [exec]{#last-result}
+        [exec]{#var result1 {#last-result}}
+
     }
 }
 
