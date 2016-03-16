@@ -8,7 +8,7 @@
 //{[temp]}
 
 
-run-main-class
+#run-main-class
 {
     [exec]{#ref instance{main1}}
     [exec]{new Main}
@@ -51,12 +51,12 @@ open-parenthesis{(}
 10[_x_]20{200}
 30[_x_]40{1200}
 
-_x_{underscorex_}
-_-_{underscore-_}
-_+_{underscore+_}
-_==_{underscore==_}
+_x_{underscore_x_}
+_-_{underscore_-_}
+_+_{underscore_+_}
+_==_{underscore_==_}
 
-underscore{_}
+underscore_{_}
 
 #class TableBasedValueSolver
 {
@@ -84,16 +84,6 @@ underscore{_}
 //--------------------------------------------------------------------------{}
 //---------------------- Begin of application code -------------------------{}
 //--------------------------------------------------------------------------{}
-
-        <function> 000+ {<**>result{0} <**>carry{0}}
-        <function> 001+ {<**>result{1} <**>carry{0}}
-        <function> 010+ {<**>result{1} <**>carry{0}}
-        <function> 011+ {<**>result{0} <**>carry{1}}
-
-        <function> 100+ {<**>result{1} <**>carry{0}}
-        <function> 101+ {<**>result{0} <**>carry{1}}
-        <function> 110+ {<**>result{0} <**>carry{1}}
-        <function> 111+ {<**>result{1} <**>carry{1}}
 
 15_-_1{14}
 14_-_1{13}
@@ -198,13 +188,10 @@ false.not {true}
     #field value {#use-constructor-parameter value}
 }
 
-
-
 #class While
 {
     #method true
     {
-        [exec]{#this.body}
         [exec]{#this.execute}
     }
 
@@ -249,7 +236,7 @@ false.not {true}
 {
     #method execute
     {
-        [exec]{#constructor-parameter value{10}}
+        [exec]{#constructor-parameter value{4}}
         [exec]{#instance-name {nibble1}}
         [exec]{#new Nibble}
         [exec]{#call nibble1.dec}
@@ -262,12 +249,12 @@ false.not {true}
         [exec]{#instance-name {while1}}
         [exec]{#new While}
         [exec]{#call while1.execute}
-        [exec]{#var result1 {#last-result}}
+        [exec]{#var result1 {#ref nibble1.value}}
 
     }
 }
 
-[exec]{run-main-class}
+[exec]{#run-main-class}
 
 //--------------------------------------------------------------------------{}
 //----------------------- End of application code --------------------------{}
