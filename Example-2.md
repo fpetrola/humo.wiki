@@ -239,7 +239,6 @@ false.not {true}
         [exec]{#constructor-parameter value{4}}
         [exec]{#instance-name {nibble1}}
         [exec]{#new Nibble}
-        [exec]{#call nibble1.dec}
 
         [exec]{#constructor-parameter counter{#ref nibble1}}
         [exec]{#instance-name {_template1}}
@@ -249,7 +248,7 @@ false.not {true}
         [exec]{#instance-name {while1}}
         [exec]{#new While}
         [exec]{#call while1.execute}
-        [exec]{#var result1 {#ref nibble1.value}}
+        [exec]{#var result1 {#call nibble1.getValue}}
 
     }
 }
