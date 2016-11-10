@@ -28,11 +28,7 @@ public class HumoInterpreter {
 			} else {
 				result.setCharAt(writingIndex++, currentChar);
 				for (int position = writingIndex, found = -1, keyLength = writingIndex - startIndex; position >= this.length; position--) {
-					if (found == -1 && result.charAt(position) == '{')
-						found = keyLength;
-					else if (found > 0)
-						found = result.charAt(position) == result.charAt(startIndex + found - 1) ? found - 1 : -1;
-
+					found = found == -1 && result.charAt(position) == '{' ? keyLength : (found > 0 ? result.charAt(position) == result.charAt(startIndex + found - 1) ? found - 1 : -1 : found);
 					if (found == 0) {
 						writingIndex = startIndex;
 						parse(position + keyLength + 1);
