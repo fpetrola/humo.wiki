@@ -13,14 +13,13 @@ public class HumoInterpreter {
 		appendCharacters(1000, ' ', result);
 	}
 
-	private int parse(int sourceIndex) {
-		while (sourceIndex != length) {
-			char currentChar = result.charAt(sourceIndex++);
+        public int parse(int sourceIndex) {
+		char currentChar;
+		do {
+			currentChar = result.charAt(sourceIndex++);
 			result.setCharAt(resultIndex++, currentChar);
 
-			if (currentChar == '}')
-				return sourceIndex;
-			else if (currentChar == '{') {
+			if (currentChar == '{') {
 				int index = resultIndex - 1;
 				result.setCharAt(index, '[');
 				startIndex = resultIndex;
@@ -42,8 +41,7 @@ public class HumoInterpreter {
 					}
 				}
 			}
-		}
+		} while (sourceIndex != length && currentChar != '}');
 
 		return sourceIndex;
-	}
-`
+	}`
