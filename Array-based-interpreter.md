@@ -1,16 +1,18 @@
 ```java
 public class HumoInterpreter {
 
-	private StringBuilder result = new StringBuilder("a{12}b{23}c{abz{3}}d{1223z{4}}e{3{d}}");
+	private char[] result = "a{12}b{23}c{abz{3}}d{1223z{4}}e{3{d}}".toCharArray();
 	private int resultIndex;
 	private int startIndex;
 	private int length;
 
 	public HumoInterpreter() {
-		length = result.length();
-		resultIndex = length;
-		startIndex = resultIndex;
-		appendCharacters(1000, ' ', result);
+		length = result.length;
+		writingIndex = length;
+		startIndex = writingIndex;
+		char[] t = new char[1000];
+		System.arraycopy(result, 0, t, 0, result.length);
+		result = t;
 	}
 
 	private int parse(int readingIndex) {
