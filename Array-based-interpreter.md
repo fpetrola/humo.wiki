@@ -16,19 +16,19 @@ public class HumoInterpreter {
 	private int parse(int readingIndex) {
 		char currentChar;
 		do {
-			currentChar = result.charAt(readingIndex++);
+			currentChar = result[readingIndex++];
 
 			if (currentChar == '{') {
-				result.setCharAt(writingIndex, '[');
+				result[writingIndex] = '[';
 				int curlyIndex = writingIndex;
 				startIndex = ++writingIndex;
 				readingIndex = parse(readingIndex);
-				result.setCharAt(curlyIndex, '{');
+				result[curlyIndex] = '{';
 				startIndex = writingIndex;
 			} else {
-				result.setCharAt(writingIndex++, currentChar);
+				result[writingIndex++] = currentChar;
 				for (int position = writingIndex, found = -1, keyLength = writingIndex - startIndex; found != 0 && position >= this.length; position--) {
-					found = found == -1 && result.charAt(position) == '{' ? keyLength : (found > 0 ? result.charAt(position) == result.charAt(startIndex + found - 1) ? found - 1 : -1 : found);
+					found = found == -1 && result[position] == '{' ? keyLength : (found > 0 ? result[position] == result[startIndex + found - 1] ? found - 1 : -1 : found);
 					if (found == 0) {
 						writingIndex = startIndex;
 						parse(position + keyLength + 1);
