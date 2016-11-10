@@ -13,7 +13,7 @@ public class HumoInterpreter {
 		appendCharacters(1000, ' ', result);
 	}
 
-        public int parse(int sourceIndex) {
+    public int parse(int sourceIndex) {
 		char currentChar;
 		do {
 			currentChar = result.charAt(sourceIndex++);
