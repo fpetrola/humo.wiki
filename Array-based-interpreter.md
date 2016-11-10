@@ -27,13 +27,12 @@ public class HumoInterpreter {
 				startIndex = writingIndex;
 			} else {
 				result.setCharAt(writingIndex++, currentChar);
-				for (int position = writingIndex, found = -1, keyLength = writingIndex - startIndex; position >= this.length; position--) {
+				for (int position = writingIndex, found = -1, keyLength = writingIndex - startIndex; found != 0 && position >= this.length; position--) {
 					found = found == -1 && result.charAt(position) == '{' ? keyLength : (found > 0 ? result.charAt(position) == result.charAt(startIndex + found - 1) ? found - 1 : -1 : found);
 					if (found == 0) {
 						writingIndex = startIndex;
 						parse(position + keyLength + 1);
 						startIndex = --writingIndex;
-						break;
 					}
 				}
 			}
