@@ -16,30 +16,27 @@ public class HumoInterpreter {
 	}
 
 	private int parse(int readingIndex) {
-		char currentChar;
-		do {
-			currentChar = result[readingIndex++];
+		for (char currentChar, keyLength = 1; readingIndex != length && (result[writingIndex++] = currentChar = result[readingIndex++]) != '}'; keyLength++) {
 
 			if (currentChar == '{') {
-				result[writingIndex] = '[';
-				int curlyIndex = writingIndex;
-				startIndex = ++writingIndex;
+				int curlyIndex = writingIndex - 1;
+				result[curlyIndex] = '[';
 				readingIndex = parse(readingIndex);
+				keyLength = 0;
 				result[curlyIndex] = '{';
-				startIndex = writingIndex;
 			} else {
-				result[writingIndex++] = currentChar;
-				for (int position = writingIndex, found = -1, keyLength = writingIndex - startIndex; found != 0 && position >= this.length; position--) {
-					found = found == -1 && result[position] == '{' ? keyLength : (found > 0 ? result[position] == result[startIndex + found - 1] ? found - 1 : -1 : found);
+				for (int position = writingIndex, found = -1; found != 0 && position >= length; position--) {
+					found = found == -1 && result[position] == '{' ? keyLength : (found > 0 ? result[position] == result[writingIndex - keyLength + found - 1] ? found - 1 : -1 : found);
 					if (found == 0) {
-						writingIndex = startIndex;
+						writingIndex -= keyLength;
 						parse(position + keyLength + 1);
-						startIndex = --writingIndex;
+						keyLength = 0;
+						--writingIndex;
 					}
 				}
 			}
-		} while (readingIndex != length && currentChar != '}');
+		}
 
 		return readingIndex;
 	}
-`
+```
