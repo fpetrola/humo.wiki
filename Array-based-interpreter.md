@@ -16,27 +16,25 @@ public class HumoInterpreter {
 	}
 
 	private int parse(int readingIndex) {
-		for (char currentChar, keyLength = 1; readingIndex != length && (result[writingIndex++] = currentChar = result[readingIndex++]) != '}'; keyLength++) {
-
+		for (char currentChar, keyLength = 1; readingIndex != length && (currentChar = result[readingIndex++]) != '}'; keyLength++) {
 			if (currentChar == '{') {
-				int curlyIndex = writingIndex - 1;
-				result[curlyIndex] = '[';
+				int curlyIndex = writingIndex++;
 				readingIndex = parse(readingIndex);
-				keyLength = 0;
 				result[curlyIndex] = '{';
+				result[writingIndex++] = '}';
+				keyLength = 0;
 			} else {
+				result[writingIndex++] = currentChar;
 				for (int position = writingIndex, found = -1; found != 0 && position >= length; position--) {
 					found = found == -1 && result[position] == '{' ? keyLength : (found > 0 ? result[position] == result[writingIndex - keyLength + found - 1] ? found - 1 : -1 : found);
 					if (found == 0) {
 						writingIndex -= keyLength;
 						parse(position + keyLength + 1);
 						keyLength = 0;
-						--writingIndex;
 					}
 				}
 			}
 		}
 
 		return readingIndex;
-	}
-```
+	}```
