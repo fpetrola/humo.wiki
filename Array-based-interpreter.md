@@ -4,7 +4,6 @@ public class HumoInterpreter
   public void run(char[] result, int length) {
     int[] readIndexes = new int[result.length];
     for (int write = length, read = 0, keyLen = 0, chars = 0, position = 0, closed = 0, depth = 0; read != length; keyLen = chars == 0 ? 1 : keyLen + 1, chars = 0) {
-       System.out.println(new String(result));
       if ((result[write++] = result[read++]) == '{') {
         readIndexes[++depth] = 0;
       } else if (result[read - 1] == '}') {
