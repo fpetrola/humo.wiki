@@ -6,12 +6,7 @@ public class HumoInterpreter
     for (int write = length, read = 0, keyLen = 0, chars = 0, position = 0, closed = 0, depth = 0; read != length; keyLen = chars == 0 ? 1 : keyLen + 1, chars = 0) {
       if ((result[write++] = result[read++]) == '{') {
         readIndexes[++depth] = 0;
-      } else if (result[read - 1] == '}') {
-        if (readIndexes[depth--] != 0 && (depth == 0 || readIndexes[depth] != 0 || readIndexes[depth] < readIndexes[depth + 1])) {
-          read = readIndexes[depth + 1];
-          write--;
-        }
-      } else {
+      } else if (result[read - 1] != '}') {
         for (position = write, closed = 0, chars = -1; chars != 0 && position >= length; position--) {
           closed = result[position] == '}' ? (closed < 0 ? 1 : closed + 1) : (result[position] == '{' ? closed - 1 : closed);
           if (chars == -1 && result[position] == '{' && (result[position - keyLen - 1] == '}' || result[position - keyLen - 1] == '{'))
@@ -24,6 +19,9 @@ public class HumoInterpreter
           read = position + keyLen + 2;
           write -= keyLen;
         }
+      } else if (readIndexes[depth--] != 0 && (depth == 0 || readIndexes[depth] != 0 || readIndexes[depth] < readIndexes[depth + 1])) {
+          read = readIndexes[depth + 1];
+          write--;
       }
     }
   }
