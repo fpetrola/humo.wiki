@@ -27,3 +27,32 @@ public class HumoInterpreter
   }
 }
 ```
+
+``` java
+public class HumoInterpreter {
+  public void parse(char[] s, int k) {
+    int[] i = new int[s.length];
+    for (int w = k, r = 0, l = 0, c = 0, p = 0, z = 0, d = 0; r != k; l = c == 0 ? 1 : l + 1, c = 0) {
+      if ((s[w++] = s[r++]) == '{') {
+        i[++d] = 0;
+      } else if (s[r - 1] != '}') {
+        for (p = w, z = 0, c = -1; c != 0 && p >= k; p--) {
+          z = s[p] == '}' ? (z < 0 ? 1 : z + 1) : (s[p] == '{' ? z - 1 : z);
+          if (c == -1 && s[p] == '{' && (s[p - l - 1] == '}' || s[p - l - 1] == '{'))
+            c = l;
+          else
+            c = (c > 0 && z >= 0 ? s[p] == s[w - l + c - 1] ? c - 1 : -1 : c);
+        }
+        if (c == 0) {
+          i[++d] = r;
+          r = p + l + 2;
+          w -= l;
+        }
+      } else if (i[d--] != 0 && (d == 0 || i[d] != 0 || i[d] < i[d + 1])) {
+        r = i[d + 1];
+        w--;
+      }
+    }
+  }
+}
+```
