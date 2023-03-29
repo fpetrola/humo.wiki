@@ -23,29 +23,23 @@ public class HumoInterpreter {
 
 ``` java
 public class HumoInterpreter {
-  public void parse(char[] s, int k) {
-    int[] i = new int[s.length];
-    for (int w = k, r = 0, l = 0, c = 0, p = 0, z = 0, d = 0; r != k; l = c == 0 ? 1 : l + 1, c = 0) {
-      if ((s[w++] = s[r++]) == '{') {
+  public void run(char[] o, int l) {
+    int[] i = new int[o.length];
+    for (int d = 0, w = l, r = 0, k = 0, c = 0; r != l; k = (c == 0 ? 1 : k + 1), c = 0)
+      if ((o[w++] = o[r++]) == '{')
         i[++d] = 0;
-      } else if (s[r - 1] != '}') {
-        for (p = w, z = 0, c = -1; c != 0 && p >= k; p--) {
-          z = s[p] == '}' ? (z < 0 ? 1 : z + 1) : (s[p] == '{' ? z - 1 : z);
-          if (c == -1 && s[p] == '{' && (s[p - l - 1] == '}' || s[p - l - 1] == '{'))
-            c = l;
-          else
-            c = (c > 0 && z >= 0 ? s[p] == s[w - l + c - 1] ? c - 1 : -1 : c);
+      else if (o[r - 1] != '}')
+        for (int p = w, f = c--; c != 0 && p >= l; p--, f = (o[p] == '}' ? (f < 0 ? 1 : f + 1) : (o[p] == '{' ? f - 1 : f))) {
+          if ((c = (c > 0 && f >= 0 ? o[p] == o[w - k + c - 1] ? c - 1 : -1 : (c == -1 && o[p] == '{' && (o[p - k - 1] == '}' || o[p - k - 1] == '{') ? k : c))) == 0) {
+            i[++d] = r;
+            r = p - 1 + k + 2;
+            w -= k;
+          }
         }
-        if (c == 0) {
-          i[++d] = r;
-          r = p + l + 2;
-          w -= l;
-        }
-      } else if (i[d--] != 0 && (d == 0 || i[d] != 0 || i[d] < i[d + 1])) {
+      else if (i[d--] != 0 && (d == 0 || i[d] != 0 || i[d] < i[d + 1])) {
         r = i[d + 1];
         w--;
       }
-    }
   }
 }
 ```
