@@ -28,18 +28,18 @@ public class HumoInterpreter {
     for (int d = 0, w = l, r = 0, k = 0, c = 0; r != l; k = (c == 0 ? 1 : k + 1), c = 0)
       if ((o[w++] = o[r++]) == '{')
         i[++d] = 0;
-      else if (o[r - 1] != '}')
-        for (int p = w, f = c--; c != 0 && p >= l; p--, f = (o[p] == '}' ? (f < 0 ? 1 : f + 1) : (o[p] == '{' ? f - 1 : f))) {
+      else if (o[r - 1] == '}') {
+        if (i[d--] != 0 && (d == 0 || i[d] != 0 || i[d] < i[d + 1])) {
+          r = i[d + 1];
+          w--;
+        }
+      } else
+        for (int p = w, f = c--; c != 0 && p >= l; p--, f = (o[p] == '}' ? (f < 0 ? 1 : f + 1) : (o[p] == '{' ? f - 1 : f)))
           if ((c = (c > 0 && f >= 0 ? o[p] == o[w - k + c - 1] ? c - 1 : -1 : (c == -1 && o[p] == '{' && (o[p - k - 1] == '}' || o[p - k - 1] == '{') ? k : c))) == 0) {
             i[++d] = r;
             r = p - 1 + k + 2;
             w -= k;
           }
-        }
-      else if (i[d--] != 0 && (d == 0 || i[d] != 0 || i[d] < i[d + 1])) {
-        r = i[d + 1];
-        w--;
-      }
   }
 }
 ```
