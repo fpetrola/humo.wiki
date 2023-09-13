@@ -1,17 +1,17 @@
 ```java
 class HumoInterpreter {
     void parse(char[] result, int length) {
-    int[] readIndexes = new int[result.length];
-    for (int depth = 0, write = length, read = 0, keyLen = 0, chars = 0; read != length; keyLen = (chars == 0 ? 1 : keyLen + 1), chars = 0)
-      if ((result[write++] = result[read++]) == '{')
-        readIndexes[++depth] = 0;
-      else if (result[read - 1] == '}') {
-        if (readIndexes[depth--] != 0 && (depth == 0 || readIndexes[depth] != 0 || readIndexes[depth] < readIndexes[depth + 1])) 
-          read = readIndexes[depth + 1] + --write - write;
-      } else
-        for (int position = write, closed = chars--; chars != 0 && position >= length; position--, closed = (result[position] == '}' ? (closed < 0 ? 1 : closed + 1) : (result[position] == '{' ? closed - 1 : closed)))
-          if ((chars = (chars > 0 && closed >= 0 ? result[position] == result[write - keyLen + chars - 1] ? chars - 1 : -1 : (chars == -1 && result[position] == '{' && (result[position - keyLen - 1] == '}' || result[position - keyLen - 1] == '{') ? keyLen : chars))) == 0) 
-            readIndexes[++depth] = read + (read = position + keyLen + 1) - position - keyLen - 1 + (write = write - keyLen) - write;
+        int[] readIndexes = new int[result.length];
+        for (int depth = 0, write = length, read = 0, keyLen = 0, chars = 0; read != length; keyLen = (chars == 0 ? 1 : keyLen + 1), chars = 0)
+          if ((result[write++] = result[read++]) == '{')
+            readIndexes[++depth] = 0;
+          else if (result[read - 1] == '}') {
+            if (readIndexes[depth--] != 0 && (depth == 0 || readIndexes[depth] != 0 || readIndexes[depth] < readIndexes[depth + 1])) 
+              read = readIndexes[depth + 1] + --write - write;
+          } else
+            for (int position = write, closed = chars--; chars != 0 && position >= length; position--, closed = (result[position] == '}' ? (closed < 0 ? 1 : closed + 1) : (result[position] == '{' ? closed - 1 : closed)))
+              if ((chars = (chars > 0 && closed >= 0 ? result[position] == result[write - keyLen + chars - 1] ? chars - 1 : -1 : (chars == -1 && result[position] == '{' && (result[position - keyLen - 1] == '}' || result[position - keyLen - 1] == '{') ? keyLen : chars))) == 0) 
+                readIndexes[++depth] = read + (read = position + keyLen + 1) - position - keyLen - 1 + (write = write - keyLen) - write;
   }
 }
 ```
