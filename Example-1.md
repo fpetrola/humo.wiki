@@ -4,120 +4,131 @@
 //--------------------------------------------------------------------------{}
 
 [te{[t}mp]{emp]}
-[exec]{[temp]}
-//{[temp]}
-
-run-main-class
-{
-    [exec]{#ref instance{main1}}
-    [exec]{new Main}
-    [exec]{$main1.execute}
-}
+[co{[c}mmand]{ommand]}
+[exec]{[run]}
+[run]{[command]}
 
 #class{new}
-#method{[do][llar]<*>instance.}
-#field{[do][llar]<*>instance.}
-#this.{[do][llar]<*>instance.}
-#instance-name{#var instance}
-#constructor-parameter {<***>}
-#var {<***>}
+#method:{[me][thod]<*>instance:name.}
+#property:{[prop][erty]<*>instance:name.}
+#this.{[do][llar]<*>instance:name.}
 #previous-value-of{<****>}
-#parameter {<*>}
 #new{<***>new}
 #call{<**>}
-#process-result{<**>}
-#build-class{<**> instance{<***>instance}}
-#last-result{<**> result}
-#return{<***> result}
-#ref{<*>}
+<process-result>{<**>}
 
 <**{<*}
 <*>{$}
+<..{<.}
+<.>{}
 [dollar]{$}
 [do]{[do}
 [llar]{llar]}
+[method]{$}
+[me]{[me}
+[thod]{thod]}
+[property]{$}
+[prop]{[prop}
+[erty]{erty]}
 
 10[_x_]20{200}
 30[_x_]40{1200}
 [_x{[_}
 _]{x_]}
 
+--{<****}
 
-#class TableBasedValueSolver
-{
-    #method solve
-    {
-        [exec]{#var first{#this.firstValue}}
-        [exec]{#var second{#this.secondValue}}
-        [exec]{#var combined{$first $operator $second}}
+[def1]{[}
+[def2]{-}
 
-        [exec]{#return {#ref combined}}
-
-        [exec]{#var first{#previous-value-of first}}
-        [exec]{#var second{#previous-value-of second}}
-        [exec]{#var operator{#previous-value-of operator}}
-        [exec]{#var combined{#previous-value-of combined}}
-    }
-
-    #field operator {#parameter operator}
-    #field firstValue {#parameter p1}
-    #field secondValue {#parameter p2}
-}
+#init-class{}
+#close-class{[run]{<***> instance:name{<****>instance:name}}}
 
 
-
-//--------------------------------------------------------------------------{}
-//---------------------- Begin of application code -------------------------{}
-//--------------------------------------------------------------------------{}
 
 
 #class Rectangle
 {
-    #method getArea
-    {
-        [exec]{#constructor-parameter p1{#this.width}}
-        [exec]{#constructor-parameter p2{#this.length}}
-        [exec]{#constructor-parameter operator{[_x_]}}
-        [exec]{#instance-name {solver}}
-        [exec]{#new TableBasedValueSolver}
-        [exec]{#call solver.solve}
-        [exec]{#return {#last-result}}
-    }
+	#init-class
 
-    #field width {#parameter width}
-    #field length {#parameter length}
+	#method:getArea
+	{
+		[run]{  -->  multiplier:p1{#this.width} }
+		[run]{  -->  multiplier:p2{#this.length} }
+		[run]{  -->  instance:name{mult1} }
+		[run]{  -->  new Multiplier }
+		[run]{  -->  $mult1.multiply }
+		[run]{  -->  area:result{<process-result>multiply:result} }
+	}
+
+	#property:width {  -->  rectangle:width }
+	#property:length {  -->  rectangle:length }
+
+	#close-class
 }
+
+#class Multiplier
+{
+	#init-class
+
+	#method:multiply
+	{
+		[run]{  -->  multiply:first{#this.firstValue} }
+		[run]{  -->  multiply:second{#this.secondValue} }
+		[run]{  -->  multiply:combined{$multiply:first [_x_] $multiply:second} }
+		[run]{  -->  multiply:result{$multiply:combined} }
+
+		[run]{  -->  multiply:first{#previous-value-of multiply:first} }
+		[run]{  -->  multiply:second{#previous-value-of multiply:second} }
+		[run]{  -->  multiply:combined{#previous-value-of multiply:combined} }
+	}
+
+	#property:firstValue {  -->  multiplier:p1 }
+	#property:secondValue {  -->  multiplier:p2 }
+
+	#close-class
+}
+
 
 #class Main
 {
-    #method execute
-    {
-        [exec]{#this.m1}
-        [exec]{#this.m2}
-    }
+	#init-class
 
-    #method m1
-    {
-        [exec]{#constructor-parameter width{10}}
-        [exec]{#constructor-parameter length{20}}
-        [exec]{#instance-name {rect1}}
-        [exec]{#new Rectangle}
-        [exec]{#call rect1.getArea}
-        [exec]{#last-result}
-    }
+	#method:execute
+	{
+		[run]{ #this.m1 }
+		[run]{ #this.m2 }
+	}
 
-    #method m2
-    {
-        [exec]{#constructor-parameter width{30}}
-        [exec]{#constructor-parameter length{40}}
-        [exec]{#instance-name {rect2}}
-        [exec]{#new Rectangle}
-        [exec]{#call rect2.getArea}
-        [exec]{#last-result}
-    }
+	#method:m1
+	{
+		[run]{  -->  rectangle:width{10} }
+		[run]{  -->  rectangle:length{20} }
+		[run]{  -->  instance:name{rect1} }
+		[run]{  -->  new Rectangle }
+		[run]{  -->  $rect1.getArea }
+		[run]{  -->  $area:result }
+	}
+
+	#method:m2
+	{
+		[run]{  -->  rectangle:width{30} }
+		[run]{  -->  rectangle:length{40} }
+		[run]{  -->  instance:name{rect2} }
+		[run]{  -->  new Rectangle }
+		[run]{  -->  $rect2.getArea }
+		[run]{  -->  $area:result }
+	}
+
+	#close-class
 }
 
-[exec]{run-main-class}
+[temp]
+{
+	[run]{ $instance:name{main1} }
+	[run]{ new Main }
+	[run]{ $main1.execute }
+}
 
 //--------------------------------------------------------------------------{}
 //----------------------- End of application code --------------------------{}
