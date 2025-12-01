@@ -1,9 +1,3 @@
-Thank you for that crucial correction. You are absolutely right—the parser's forward-moving nature and the prefix mechanism are key to how redefinition works without getting stuck in an infinite loop or failing to register the new definition.
-
-Here is the revised, technically accurate version for your Wiki, including the specific explanation of the prefix trick and the proof of Turing completeness.
-
------
-
 # 🌫️ Humo: A Dynamic String-Rewriting System
 
 **Humo** is a computational model based entirely on **string rewriting** and **recursive substitution**. Unlike traditional programming languages that rely on an Abstract Syntax Tree (AST), registers, or a stack, Humo operates on a single continuous string of text.
