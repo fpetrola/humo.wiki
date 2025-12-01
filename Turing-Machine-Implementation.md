@@ -1,3 +1,134 @@
+# Turing Machine: Decimal to Binary Conversion
+
+## Overview
+
+This example demonstrates a **Turing Machine** implementation in the **Humo** language that converts decimal numbers to binary representation. The implementation simulates a classical Turing machine with a tape, a read/write head, and state transitions.
+
+## What It Does
+
+The program converts a decimal number (stored on a tape) into its binary equivalent through a series of state transitions and operations. The specific algorithm uses repeated division by 2, tracking remainders to build the binary representation from least to most significant bit.
+
+## Algorithm
+
+### High-Level Process
+
+1. **qinit**: Initialize by moving the tape head to the end of the input number
+2. **halve**: Repeatedly divide the current digit by 2, storing the quotient
+3. **addHalf**: When dividing an odd digit, add 5 (representing 0.5 × 10) to the next digit
+4. **jump**: Move back to continue processing
+5. **removezero**: Clean up leading zeros
+6. **goBack**: Traverse to the end of the intermediate result
+7. **rest**: Determine the remainder bit (0 or 1) of the original digit
+8. **setrest0/setrest1**: Navigate to write the remainder bit
+9. **continue**: Return to the beginning of the decimal number for the next iteration
+10. **qfin**: Accept state - conversion complete
+
+### Mathematical Basis
+
+The algorithm works by:
+- Dividing each decimal digit by 2 and recording the quotient
+- Tracking if the digit was odd (remainder = 1) or even (remainder = 0)
+- If odd, adding 5 to the next digit (since 0.5 × 10 = 5)
+- Collecting all remainders in order to form the binary representation
+
+## Code Structure
+
+### Arithmetic Tables (Lines 56-73)
+
+Predefined lookup tables for incrementing and decrementing tape head positions:
+- `INC_0` to `INC_F`: Hexadecimal increment operations
+- `DEC_0` to `DEC_F`: Hexadecimal decrement operations
+
+### State Rules (Lines 81-169)
+
+For each state, rules are defined as `$RULE_<state>_<symbol>`:
+- **Input**: Current state and symbol read from tape
+- **Output**: Sets global variables for next iteration
+  - `nextState`: Next state to transition to
+  - `writeVal`: Value to write to current tape position
+  - `moveDir`: Direction to move head (L=Left, R=Right)
+
+### TuringMachine Class (Lines 176-238)
+
+Core machine implementation:
+
+- **init()**: Initializes head position (0), current state (qinit), and running flag (true)
+- **ran()**: Main loop that:
+  1. Checks if machine is still running
+  2. Dispatches to `step()` if running, or halts
+  3. Recursively continues
+- **step()**: One complete machine cycle:
+  1. Read symbol from tape at current head position
+  2. Look up transition rule based on state and symbol
+  3. Execute rule (sets nextState, writeVal, moveDir)
+  4. Write value to tape
+  5. Move head in specified direction
+  6. Update machine state
+  7. Check for halt condition (qfin state)
+  8. Recursively continue
+
+### Main Class (Lines 266-312)
+
+Execution entry point:
+
+1. **Initialize tape**: Sets up a tape with indices -9 to +9
+   - Positions -9 to -1: Unused buffer (blank `_`)
+   - Position 0: Input number (13 in decimal, represented as `10` in decimal digits)
+   - Positions 1+: Buffer for output (binary result)
+
+2. **Create machine**: Instantiates TuringMachine object `tm1`
+
+3. **Execute**: Calls `tm1.ran()` to start the conversion process
+
+4. **Read result**: Stores output tape cells into result variables
+
+## Example Execution
+
+### Input
+- Decimal number: 13 (stored as digits in tape positions 0-1: `tape_0=1, tape_1=3`)
+
+### Expected Output
+- Binary equivalent: 1101 (stored in tape positions 3-6)
+- The algorithm outputs the binary digits in positions 3 through the result length
+
+### Trace
+The machine executes approximately 100+ state transitions to convert 13 → 1101 by:
+- Repeatedly dividing the decimal digits by 2
+- Collecting remainder bits
+- Cleaning up intermediate results
+
+## Key Humo Language Features Used
+
+- **Comments**: `[comment] { ... }`
+- **Variables**: `[variable] name{value}`
+- **Functions/Labels**: `$name{ ... }`
+- **Classes**: `#class Name { ... }`
+- **Methods**: `#method:name { ... }`
+- **Fields/Properties**: `#property:name` and `#field`
+- **Execution**: `[run]{ ... }` and `[execute] name`
+- **Substitution aliases**: Various syntax sugar like `<**>`, `<*>`, `<-->` for simplified notation
+
+## Running the Example
+
+1. Load the file `tm-dec-to-bin.humo` in the Humo runtime
+2. Execute the program
+3. The machine will process the input and store the binary result in tape positions 3+
+4. Result variables `res0` through `res9` will contain the output digits
+
+## Notes
+
+- The implementation uses hexadecimal arithmetic internally for tape head positioning
+- The underscore `_` represents a blank symbol on the tape
+- The machine uses recursion for the main loop (no traditional `while` loops)
+- All state transitions are explicitly defined with no implicit rules
+- The algorithm is deterministic and guaranteed to terminate when qfin is reached
+
+## References
+
+This is a practical implementation of a **Turing Complete** computational model, demonstrating that the Humo language can express arbitrary computations through state machines.
+
+
+
 ``` CartoCSS
 [comm{[com}ent]{ment]} 
 [comment] {----------------------------------------------------- Humo Runtime  -----------------------------------------------------}
