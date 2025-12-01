@@ -1,151 +1,71 @@
-# 🌫️ Humo: A Dynamic String-Rewriting System
 
-**Humo** is a computational model based entirely on **string rewriting** and **recursive substitution**. Unlike traditional programming languages that rely on an Abstract Syntax Tree (AST), registers, or a stack, Humo operates on a single continuous string of text.
+# 🤖 Humo: A Dynamic String-Rewriting System
 
-The runtime engine is agnostic to syntax. It does not recognize keywords, variables, or operators. It recognizes only one primitive pattern: **Definition and Substitution**.
+**Humo** is a computational model proven to be **Turing Complete**, built entirely upon **string rewriting** and **recursive substitution**. It differs fundamentally from traditional interpreters by operating only on a single, continuous string of text and possessing no internal keywords or reserved memory structures.
 
-## 1\. Theoretical Foundation
+## 1. Theoretical Foundation
 
-Formally, Humo can be described as a **Dynamic Semi-Thue System**. It processes a string $S$. The execution cycle consists of identifying a substring that matches a known definition `key{value}` and replacing `key` with `value`.
+Formally, Humo functions as a **Dynamic Semi-Thue System** where the set of substitution rules evolves during execution.
 
-Crucially, **the output of a substitution is immediately re-scanned**. If a substitution outputs a string that matches the pattern of a *new definition*, that definition is added to the system's rule set dynamically. This allows the program to modify its own logic during execution.
+### The Axiom: `pattern{replacement}`
 
-### The Only Instruction: `pattern{replacement}`
+The engine recognizes only one primitive operation: the **Rule Definition**.
 
-  * **Definition Phase:** When the engine encounters `pattern{replacement}`, it registers that the string `pattern` maps to `replacement`.
-  * **Expansion Phase:** When the engine encounters `pattern` in the text, it replaces it with `replacement`.
+1.  **Definition Phase:** When the engine encounters `pattern{replacement}`, it registers that the string `pattern` maps to `replacement`.
+2.  **Expansion Phase:** When the engine encounters `pattern` later, it replaces it with `replacement`.
 
-There are no reserved characters for variables (like `$`) or control structures. These are merely conventions established by the program itself to simulate high-level constructs.
+The core principle is **recursive expansion**: the output of a substitution is immediately re-scanned. This capability is what allows the program to **dynamically modify its own rule set** (meta-programming) and create complex control flow. Crucially, all standard syntax (e.g., `[run]`, `$`) is **user-defined convention**, not part of the engine itself.
 
------
+---
 
-## 2\. Dynamic State Mutation (The Prefix Trick)
+## 2. Core Mechanisms (The Humo Patterns)
 
-In a standard rewriting system, once a rule `x` is defined, encountering `x` triggers a replacement immediately. This makes re-defining `x` difficult because the parser consumes the name before it sees the new definition syntax.
+Due to the parser's strict forward-moving nature, specific architectural patterns are mandatory to simulate common programming concepts.
 
-Humo solves this using a **Split-Prefix technique** (often using `$` or similar markers). This forces the parser to construct the variable name dynamically at the exact moment of definition, bypassing immediate evaluation.
+### A. Dynamic State Mutation (Mutable Variables)
 
-### The Mechanism
+To simulate a mutable variable (e.g., `$x`), the program must output a new definition that **overwrites** the old one. This requires the **Split-Prefix Technique** to trick the parser into accepting a definition instead of retrieving a value.
 
-To redefine a variable `$x`:
+| Concept | Action Required | Humo Pattern |
+| :--- | :--- | :--- |
+| **Problem** | Directly outputting `$x{newValue}` fails because the parser resolves `$x` to its `oldValue` immediately. | |
+| **Solution** | A rule is used to output the prefix, forcing the parser to construct the full definition string after the prefix has been inserted. | Define `_$` as `$`. Then: `[run]{ _$_x{newValue} }` |
+| **Result** | The engine resolves `_$` to `$`, leaving the string `$x{newValue}` to be parsed as a **new definition instruction**, updating the state of `$x`. | |
 
-1.  **The Goal:** We want to write `$x{newValue}` into the memory.
-2.  **The Problem:** If we write `$x`, the engine immediately replaces it with its *current* value (e.g., `oldValue`), breaking the syntax `oldValue{newValue}`.
-3.  **The Solution:** We split the prefix. We define a rule `_$_{` that resolves to `$`.
-4.  **The Operation:**
-      * The program executes: `[run]{ _$_x{newValue} }`.
-      * The parser reads `_$_` and replaces it with `$`.
-      * The parser moves forward and appends `x`.
-      * The resulting string in memory becomes `$x{newValue}`.
-      * Because the parser constructs this string *after* the evaluation step of the prefix, it treats it as a **new definition instruction** rather than a retrieval instruction.
+### B. Computation via Symbolic Concatenation
 
-This allows variables to be mutable states rather than static constants.
+Humo lacks an internal Arithmetic Logic Unit (ALU). All arithmetic is performed by transforming calculations into a **pattern matching lookup** against a pre-calculated table.
 
------
+1.  **Delimiter Substitution:** To prevent the parser from breaking its variable search (e.g., stopping after `$a` when encountering `_`), **every component of the final lookup key, including delimiters, must be the result of a substitution.**
+    *Example:* Define `_DELIMITER{_}`.
 
-## 3\. Computation via Symbolic Concatenation
+2.  **Sequential Resolution:** The values of the operands are fully resolved before being concatenated into the final key.
 
-Since Humo has no Arithmetic Logic Unit (ALU), it cannot natively calculate `1 + 1`. Instead, it uses **Symbolic Concatenation** to perform lookups in pre-calculated truth tables.
+| Step | Humo Code/State | Engine Action |
+| :--- | :--- | :--- |
+| **1. Token Resolution** | `[run]{ [variable] TmpToken{ $a _DELIMITER $b } }` | Resolves `$a`, then `_DELIMITER`, then `$b` into a single string (e.g., `1_0`). |
+| **2. Final Key Construction** | `[run]{ [variable] Result{ SUM_PREFIX $TmpToken } }` | Concatenates `SUM_PREFIX` and `1_0` to form the consumable key (`SUM_1_0`). |
+| **3. Lookup** | `[run]{ $Result }` | Looks up the key in the arithmetic table to get the final value (`1`). |
 
-### The Mechanism
+### C. Control Flow via Recursive Dispatch
 
-1.  **Concatenation:** The program constructs a string by combining an operation prefix and the operands.
-2.  **Lookup:** The resulting string matches a pre-defined rule in the "arithmetic table."
-3.  **Replacement:** The rule replaces the equation with the result.
+Control structures (`while`, `if/else`) are achieved through **Dynamic Dispatch** and **Tail Recursion**.
 
-**Example: 1-Bit Addition**
-Assume we have the following truth table defined as rules:
+* A method evaluates a condition (e.g., `isZero`).
+* It then constructs the name of the *next* rule to execute by concatenating the result with a command prefix: `ACTION_` + `true` or `ACTION_` + `false`.
+* **Termination:** `ACTION_false` resolves to an empty string.
+* **Recursion:** `ACTION_true` resolves to the method that calls the loop again.
 
-```humo
-SUM_0_0{0}
-SUM_0_1{1}
-SUM_1_0{1}
-SUM_1_1{0}
-```
+---
 
-To calculate `a + b` where `a` is `1` and `b` is `0`:
+## 3. Turing Completeness
 
-1.  The program invokes a lookup: `SUM_ $a _ $b` (using `$` as a convention for "get value").
-2.  The engine expands `$a` and `$b`: `SUM_ 1 _ 0`.
-3.  The engine sees `SUM_1_0` as a valid key.
-4.  The string `SUM_1_0` is replaced by `1`.
+Humo is confirmed to be **Turing Complete** due to its ability to simulate all necessary components of a **Universal Turing Machine (UTM)**.
 
-This transforms arithmetic from a calculation problem into a **pattern matching** problem.
+This was proven by implementing a functional **Decimal-to-Binary Converter** in Humo, which successfully replicates:
 
------
+* **Infinite Tape:** Simulated by dynamically defining and redefining variables for tape indices (e.g., `tape_n`).
+* **Tape Head Movement:** Implemented via Symbolic Concatenation using `INC_N` and `DEC_N` lookup tables.
+* **Transition Function:** Achieved through dynamic dispatch by concatenating the current state and the symbol read: `RULE_` + `state` + `symbol`.
 
-## 4\. Control Flow via Recursive Dispatch
-
-Humo lacks `GOTO`, `while`, or `if/else` keywords. Control flow is achieved through **Dynamic Dispatch** and **Tail Recursion**. The program constructs the name of the *next* rule to execute based on the current state.
-
-### The "Nibble" Loop Example
-
-Consider the `Nibble` class example which implements a loop. The mechanism works as follows:
-
-1.  **Evaluation:** The condition method runs and returns a boolean string: `true` or `false`.
-2.  **Token Construction:** The program concatenates the current instance name (e.g., `nibble1`), the operation, and the boolean result.
-      * *Result:* `nibble1.action_true` OR `nibble1.action_false`.
-3.  **Dispatch:**
-      * If the token is `...action_true`: It resolves to a rule that calls the loop method again (Recursion).
-      * If the token is `...action_false`: It resolves to an empty string or a halt command (Termination).
-
-**Conceptual Code:**
-
-```humo
-#method:loop {
-   [comment] { 1. Evaluate Condition }
-   [run]{ [variable] conditionResult{...check if zero...} } 
-
-   [comment] { 2. Construct Next Step Dynamically }
-   [comment] { This creates either "$nextStep{loop}" or "$nextStep{stop}" }
-   [run]{ [variable] nextStep{ action_ $conditionResult } }
-
-   [comment] { 3. Execution }
-   [run]{ [execute] nextStep }
-}
-
-[comment] { Helper Rules }
-action_true{ [execute] loop }  <-- The recursion
-action_false{ }                <-- The break
-```
-
------
-
-## 5\. Delayed Definitions (The "Meta" Trick)
-
-A unique challenge in Humo is defining rules inside other rules without triggering them immediately. If we write `Outer{ Inner{Value} }`, the engine might define `Inner` immediately.
-
-To solve this, Humo uses **syntax fragmentation**. We define a rule by breaking its definition syntax and reassembling it only when needed.
-
-**Example:**
-To define a rule named `test` later, we might use:
-
-```humo
-[def1]{[}  <-- "def1" becomes "["
-[def2]{-}  <-- "def2" becomes "-"
-
-[run]{ [def1] variable [def2] test{100} }
-```
-
-1.  Initially, the engine does not see a valid definition.
-2.  After expanding `[def1]` and `[def2]`, the string becomes `[variable] test{100}`.
-3.  Only *then* does the engine interpret it as a command to define `test` with value `100`.
-
-This allows Humo to perform **meta-programming**: the program writes the source code for its next steps during runtime.
-
------
-
-## 6\. Turing Completeness
-
-Humo has been empirically proven to be **Turing Complete**.
-
-By utilizing the mechanisms described above—specifically the infinite tape simulation via dynamic variables (`tape_n`), conditional state transitions (`RULE_q_sym`), and recursive control flow—we have successfully implemented a full **Universal Turing Machine** within Humo.
-
-**Proof of Concept:**
-A functional implementation of a **Decimal-to-Binary Converter** was built using Humo. This implementation replicates the state table of a standard Turing Machine, handling:
-
-  * Infinite tape traversal (Left/Right movements).
-  * Symbol reading and writing via string concatenation (`tape_` + `position`).
-  * State changes via dynamic rule dispatch (`RULE_` + `state` + `symbol`).
-
-This demonstrates that despite having only a single "instruction" (text substitution), Humo is capable of computing any algorithm that a Turing Machine can run.
+This confirms that the single operation of text substitution is sufficient for general-purpose computation.
