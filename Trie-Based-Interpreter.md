@@ -56,7 +56,7 @@ public class TrieArrayInterpreter {
                             keyLength = 0; trieNode = 0;
                         }
                     } else {
-                        trieNode = -1; // miss: no hay prefijo v�lido, esperar reset estructural
+                        trieNode = -1; 
                     }
                 }
             }
