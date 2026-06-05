@@ -2,7 +2,7 @@
 package ar.net.fpetrola.humo.interpreter;
 
 /**
- * Int�rprete Humo con Trie puro: lookup O(keyLen), sin backward scan ni for interno.
+ * Interprete Humo con Trie puro: lookup O(keyLen), sin backward scan ni for interno.
  */
 public class TrieArrayInterpreter {
 
@@ -65,4 +65,4 @@ public class TrieArrayInterpreter {
         }
         return writePos;
     }
-}```
+}
