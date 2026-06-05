@@ -2,11 +2,9 @@
 package ar.net.fpetrola.humo.interpreter;
 
 /**
- * Interprete Humo con Trie puro: lookup O(keyLen), sin backward scan ni for interno.
+ * Trie based Humo interpreter: lookup O(keyLen), no backward scan and just one main loop.
  */
 public class TrieArrayInterpreter {
-
-    private static boolean isWS(char c) { return c == ' ' || c == '\n' || c == '\r' || c == '\t'; }
 
     public int parse(char[] buffer, int inputLength) {
         int maxNodes = inputLength * 2 + 1;
