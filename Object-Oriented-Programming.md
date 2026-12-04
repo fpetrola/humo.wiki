@@ -24,7 +24,7 @@ An object-oriented Humo program has four parts:
 
 ```css
 [comment] {1. Runtime: escapes, ClassMaker, argument passing, `this` stack, lookup tables}
-...                                    (lines 1-263 of humo-sprites.humo)
+...                                    (lines 1-321 of humo-sprites.humo)
 
 [comment] {2. Declarations: every global object name}
 #declare {cm};
@@ -40,7 +40,7 @@ $main { ... }
 [run]{ $main }
 ```
 
-The runtime is the first 263 lines of [`humo-sprites.humo`](https://github.com/fpetrola/humo/blob/master/humo/tests/t2/humo-sprites.humo). Copy it as-is at the top of your program.
+The runtime is the first 321 lines (up to the `[+] {+}  [=] {=} ...` line) of [`humo-sprites.humo`](https://github.com/fpetrola/humo/blob/master/humo/tests/t2/humo-sprites.humo). Copy it as-is at the top of your program.
 
 ---
 
@@ -384,9 +384,13 @@ Writing `<**>x` or `<..>x` instead of `$x` or `x` delays the expansion by one or
 
 ### 4.3 Argument passing: `(` `,` `)`
 
-* `obj.m (` runs `init-args`, which resets the argument counter and remembers `obj.m` as the callee. It then emits the name `$arg1`, so the following `{a}` becomes the definition `$arg1{a}`.
-* `,` increments the counter and emits `$arg2`, so the next `{b}` becomes `$arg2{b}`, and so on.
-* `)` runs `closeargs`, which finally calls the callee (`_obj.m _`).
+* `obj.m (` runs `init-args`. It pushes the state of any call that is still being built, resets the argument counter, remembers `obj.m` as the callee, and emits the name `$narg1`, so the following `{a}` becomes the definition `$narg1{a}`.
+* `,` increments the counter and emits `$narg2`, so the next `{b}` becomes `$narg2{b}`, and so on, up to 6 arguments.
+* `)` runs `closeargs`. It evaluates the pending arguments, copies them to `$arg1` ... `$arg6`, pops the state saved by `init-args`, and calls the callee (`_obj.m _`).
+
+The arguments being collected (`$nargN`) are kept apart from the arguments of the method that is running (`$argN`). That is why a method can pass its own arguments on to another call, for example `sys.put ({slot:}, {this.size}, {$arg1})`. While that call collects its own arguments, `$arg1` still holds the value the current method received.
+
+The state of a call under construction (callee, argument counter and pending arguments) is kept in a stack indexed by `$adep`, stored as `zc:<depth>.`, `zn:<depth>.` and `z1:<depth>.` ... `z6:<depth>.`. Calling a method while another call is still collecting its arguments therefore does not corrupt it.
 
 ### 4.4 `this` and the call stack
 
