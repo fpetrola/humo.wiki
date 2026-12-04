@@ -56,6 +56,10 @@ Control structures (`while`, `if/else`) are achieved through **Dynamic Dispatch*
 * **Termination:** `ACTION_false` resolves to an empty string.
 * **Recursion:** `ACTION_true` resolves to the method that calls the loop again.
 
+### D. Object-Oriented Programming
+
+These patterns are enough to build a full Java-like object model (classes, properties, methods, `this`, argument lists, inheritance and dynamic dispatch) written in Humo itself. See **[[Object-Oriented Programming|Object-Oriented-Programming]]**.
+
 ---
 
 ## 3. Turing Completeness
