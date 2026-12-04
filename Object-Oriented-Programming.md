@@ -12,6 +12,8 @@ Humo has a single operation, `pattern{replacement}`, and no keywords at all. Eve
 
 Everything in this page is plain string rewriting: classes, `new`, `this`, `(`, `,` and `)` are all productions defined by the runtime.
 
+To write these programs without the escapes and brackets, see **[[Clean Syntax|Clean-Syntax]]**.
+
 ![Humo sprites](https://raw.githubusercontent.com/fpetrola/humo/master/humo-sprites.gif)
 
 *The animation above is produced by [`humo/tests/t2/humo-sprites.humo`](https://github.com/fpetrola/humo/blob/master/humo/tests/t2/humo-sprites.humo), a program built entirely with the object model described here.*

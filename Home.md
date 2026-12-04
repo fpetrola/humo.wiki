@@ -60,6 +60,8 @@ Control structures (`while`, `if/else`) are achieved through **Dynamic Dispatch*
 
 These patterns are enough to build a full Java-like object model (classes, properties, methods, `this`, argument lists, inheritance and dynamic dispatch) written in Humo itself. See **[[Object-Oriented Programming|Object-Oriented-Programming]]**.
 
+Those programs can also be written in a compact Java-like **[[Clean Syntax|Clean-Syntax]]**, translated to Humo by a small converter.
+
 ---
 
 ## 3. Turing Completeness
