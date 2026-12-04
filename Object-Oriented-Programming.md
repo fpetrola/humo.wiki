@@ -354,6 +354,115 @@ $each:yes {
 }
 ```
 
+### 3.11 Collections, object variables and lambdas
+
+The same pieces are enough for a small `Collection` class with a `forEach` that takes a block of code. This needs one optional addition to the runtime: an **object variable** called `elem`.
+
+#### An object variable: `elem`
+
+`elem.talk ({})` calls `talk` on whatever object `$elem` holds at that moment, just like assigning an instance to a variable in Java and calling a method on it. It works like `this`: for every method `m`, `addMethod` also creates a forwarder `_elem.m (` that reads `$elem` when the call is made. Add these lines to the runtime, next to the ones for `this`:
+
+```css
+[comment] {next to [selfdot]}
+[_elem.] {_elem.}
+[elemdot] {<**>elem [.]}
+
+[comment] {inside addMethod, after the forwarder for _this.}
+[create]<..>[_elem.] $arg1 ({
+    <..>init-args{<...>[elemdot] $arg1}
+    <..>end-args
+}
+```
+
+Then declare it like any object name, `#declare {elem};`, and assign it with `<**>elem {$arg1}`.
+
+#### The collection
+
+```css
+$Collection:class {
+    [run]{ cm.addProperty ({size}) }
+    [run]{ cm.addProperty ({idx}) }
+    [run]{ cm.addProperty ({fn}) }
+    [run]{ cm.addMethod ({init}) }
+    [run]{ cm.addMethod ({add}) }
+    [run]{ cm.addMethod ({forEach}) }
+    [run]{ cm.addMethod ({visit}) }
+    [run]{ cm.addMethod ({bind}) }
+}
+$Collection.init { [run]{ this.set_size ({0}) } }
+$Collection.add {
+    [run]{ sys.put ({slot:}, {this.size}, {$arg1}) }
+    [run]{ sys.put ({has:}, {this.size}, {yes}) }
+    [run]{ sys.next ({this.size}, {R}) }
+    [run]{ this.set_size ({sys.result}) }
+}
+$Collection.forEach {
+    [run]{ this.set_fn ({$arg1}) }
+    [run]{ this.set_idx ({0}) }
+    [run]{ this.visit ({}) }
+}
+$Collection.visit {
+    [run]{ sys.get ({has:}, {this.idx}) }
+    [run]{ sys.rule ({visit:}, {sys.result}, {}) }
+}
+$Collection.bind { [run]{ <**>elem {$arg1} } }
+$visit:yes {
+    [run]{ sys.get ({slot:}, {this.idx}) }
+    [run]{ this.bind ({sys.result}) }
+    [run]{ sys.rule ({lambda:}, {this.fn}, {}) }
+    [run]{ sys.next ({this.idx}, {R}) }
+    [run]{ this.set_idx ({sys.result}) }
+    [run]{ this.visit ({}) }
+}
+```
+
+`Sys` needs `next`, `rule`, `put`, `get` and `out` (section 3.8).
+
+#### Lambdas
+
+A lambda is a named production `$lambda:<name>`. `forEach` receives only its name and runs it for every element with `sys.rule ({lambda:}, {this.fn}, {})`, the same mechanism used for conditionals. Inside the lambda, `elem` is the current element:
+
+```css
+#declare {felix};
+#declare {rex};
+#declare {tom};
+#declare {pets};
+#declare {elem};
+
+$lambda:speak { [run]{ elem.talk ({}) } }
+$lambda:twice {
+    [run]{ elem.talk ({}) }
+    [run]{ elem.talk ({}) }
+}
+
+$main {
+    [run]{ var {cm} = new ClassMaker }
+    [run]{ cm.createClass ({Sys}) }
+    [run]{ cm.createClass ({Cat}) }
+    [run]{ cm.createClass ({Dog}) }
+    [run]{ cm.createClass ({Collection}) }
+    [run]{ var {sys} = new Sys }
+    [run]{ var {felix} = new Cat }
+    [run]{ var {rex} = new Dog }
+    [run]{ var {tom} = new Cat }
+    [run]{ var {pets} = new Collection }
+    [run]{ pets.init ({}) }
+    [run]{ pets.add ({felix}) }
+    [run]{ pets.add ({rex}) }
+    [run]{ pets.add ({tom}) }
+    [run]{ pets.forEach ({speak}) }     [comment] {meow woof meow}
+    [run]{ pets.forEach ({twice}) }     [comment] {meow meow woof woof meow meow}
+}
+[run]{ $main }
+```
+
+Limitations:
+
+* **Lambdas have names and are defined at the top level**, not inline. Code passed directly as an argument, such as `pets.forEach ({ elem.talk ({}) })`, runs while the argument is being collected, not when `forEach` calls it.
+* **`elem` is global.** A `forEach` nested inside a lambda overwrites the element of the outer loop.
+* **`slot:` and `has:` are global**, so there is one collection per program. To have several, include the instance name in the key.
+* **Avoid `item` and `each` as variable names**: they are prefixes of `item:` and `each:`, used by `World` in `humo-sprites.humo`.
+
 ---
 
 ## 4. How it works
@@ -420,6 +529,7 @@ Run it with a bounded JVM (for example `-Xmx1g -Xss16m`), so a runaway program c
 * **Object names are prefix-matched.** Productions fire as soon as their name is recognized, so a short object name breaks others. For example, an object called `c` fires inside `cm.`, `calc`, `count`, and so on. Use distinctive names (`counter`, not `c`).
 * **Declare before use.** A `#declare` must come before any code that mentions the name. The runtime itself must come first.
 * **Empty argument lists** are written `({})`. Never omit the parentheses.
+* **Methods return no value.** A call inside an argument, such as `box.show ({box.ping ({x})})`, does not pass the result of `ping`, and it breaks the call. Call first and pass the result in a second step: `box.ping ({x})`, then `box.show ({sys.result})`.
 * **Loops are recursion.** Every iteration adds call depth, and the depth is tracked with the `n.inc` table, which goes up to 200. Extend the tables for longer loops. The `nR=` table, which goes up to 100, also limits counters built with `sys.next`.
 * **Numbers are table lookups.** `sys.add` only knows the sums listed in the `a+b=` table.
 
