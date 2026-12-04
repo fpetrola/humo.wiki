@@ -282,19 +282,67 @@ $again:yes { [run]{ this.tick ({}) } }
 
 ### 3.10 Polymorphism and dynamic dispatch
 
-Overriding works as shown with `Dog.speak`. To call a method whose **name** is only known at runtime, use `sys.send`:
+Overriding works as shown with `Dog.speak`. `sys.send ({obj}, {msg})` goes one step further: it calls `obj.msg ({})` when **both the object and the method name are values** (arguments, properties, ...), not names written in the code.
+
+In this example `Show.perform` receives a pet and a trick, and it does not know which class the pet belongs to or which method will run:
 
 ```css
-$Cat:class { [run]{ cm.addMethod ({talk}) } }
-$Cat.talk  { [run]{ sys.out ({meow}) } }
-$Dog:class { [run]{ cm.addMethod ({talk}) } }
-$Dog.talk  { [run]{ sys.out ({woof}) } }
+#declare {felix};
+#declare {rex};
+#declare {show};
 
-[run]{ sys.send ({felix}, {talk}) }    [comment] {meow}
-[run]{ sys.send ({rex}, {talk}) }      [comment] {woof}
+$Cat:class {
+    [run]{ cm.addMethod ({talk}) }
+    [run]{ cm.addMethod ({jump}) }
+}
+$Cat.talk { [run]{ sys.out ({meow}) } }
+$Cat.jump { [run]{ sys.out ({cat-jumps}) } }
+
+$Dog:class {
+    [run]{ cm.addMethod ({talk}) }
+    [run]{ cm.addMethod ({jump}) }
+}
+$Dog.talk { [run]{ sys.out ({woof}) } }
+$Dog.jump { [run]{ sys.out ({dog-jumps}) } }
+
+$Show:class {
+    [run]{ cm.addProperty ({pet}) }
+    [run]{ cm.addProperty ({trick}) }
+    [run]{ cm.addMethod ({perform}) }
+}
+$Show.perform {
+    [run]{ this.set_pet ({$arg1}) }
+    [run]{ this.set_trick ({$arg2}) }
+    [run]{ sys.send ({this.pet}, {this.trick}) }
+}
+
+$main {
+    [run]{ var {cm} = new ClassMaker }
+    [run]{ cm.createClass ({Sys}) }
+    [run]{ cm.createClass ({Cat}) }
+    [run]{ cm.createClass ({Dog}) }
+    [run]{ cm.createClass ({Show}) }
+    [run]{ var {sys} = new Sys }
+    [run]{ var {felix} = new Cat }
+    [run]{ var {rex} = new Dog }
+    [run]{ var {show} = new Show }
+
+    [comment] {static call: object and method written in the code}
+    [run]{ felix.talk ({}) }                  [comment] {meow}
+
+    [comment] {dynamic call: object and method passed as data}
+    [run]{ show.perform ({felix}, {talk}) }   [comment] {meow}
+    [run]{ show.perform ({rex}, {talk}) }     [comment] {woof}
+    [run]{ show.perform ({rex}, {jump}) }     [comment] {dog-jumps}
+    [run]{ show.perform ({felix}, {jump}) }   [comment] {cat-jumps}
+}
+
+[run]{ $main }
 ```
 
-Both the object and the message may be values read from properties. `World` in `humo-sprites.humo` uses this to call `draw` and `step` on every sprite of a list:
+`Sys` here is the class from section 3.8, with at least `send` and `out`.
+
+`World` in `humo-sprites.humo` uses this to call `draw` and `step` on every sprite of a list:
 
 ```css
 $each:yes {
