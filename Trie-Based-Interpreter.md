@@ -132,21 +132,21 @@ public class TrieArrayInterpreter {
 ```java
 class H {
     void p(char[] a, int l) {
-        for (int w = l, r = 0, d = l, k = l, z = 256, n = z, t = z, b = z, c, q[] = new int[l + 2 << 9], h[] = new int[a.length]; r != l; h[w] = b)
-            if (((c = a[w++] = a[r++]) - 123 | 2) == 2) {
-                b = t = z;
+        for (int w = l, r = 0, d = l, k = l, z = 256, n = z, t = z, b = z, c, q[] = new int[l + 2 << 9], h[] = new int[a.length + 1]; r != l; b = h[w])
+            if ((c = a[w++] = a[r++]) % 4 + c == 126) {
+                h[w] = t = z;
                 if (c < 124) h[--d] = -w;
                 else if ((c = h[d++]) > 0) {
                     r = c;
-                    b = h[--w];
+                    w--;
                 } else q[h[~c]] = -c;
                 k = w;
             } else {
-                b = q[b += c = c % 128 + 1] += q[b] < 1 ? n += z : 0;
-                if ((c = q[t = q[t + c]]) > l + 1) {
+                h[w] = q[b += c = c % 128 + 1] += q[b] < 1 ? n += z : 0;
+                if ((c = q[t = q[t + c]]) > 0) {
                     h[--d] = r;
                     r = c;
-                    b = h[w = k];
+                    w = k;
                     t = z;
                 }
             }
