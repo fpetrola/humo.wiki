@@ -132,23 +132,22 @@ public class TrieArrayInterpreter {
 ```java
 class H {
     void p(char[] a, int l) {
-        int w = l, r = 0, d = l, k = l, n = 0, t = 0, b = 0, i, c, q[] = new int[l + 1 << 9], h[] = new int[a.length];
-        for (; r != l; h[w] = b)
+        for (int w = l, r = 0, d = l, k = l, z = 256, n = z, t = z, b = z, c, q[] = new int[l + 2 << 9], h[] = new int[a.length]; r != l; h[w] = b)
             if (((c = a[w++] = a[r++]) - 123 | 2) == 2) {
-                if (c < '|') h[--d] = (b = 0) - w;
-                else if ((i = h[d++]) > 0) {
-                    w--;
-                    r = i;
-                } else q[h[~i] | 128] = (b = 0) - i;
+                b = t = z;
+                if (c < 124) h[--d] = -w;
+                else if ((c = h[d++]) > 0) {
+                    r = c;
+                    b = h[--w];
+                } else q[h[~c]] = -c;
                 k = w;
-                t = 0;
             } else {
-                b = q[i = b | (c &= 127)] += q[i] < 1 ? n += 256 : 0;
-                if ((i = q[(t = Math.max(q[t | c], 129)) | 128]) > 0) {
+                b = q[b += c = c % 128 + 1] += q[b] < 1 ? n += z : 0;
+                if ((c = q[t = q[t + c]]) > l + 1) {
                     h[--d] = r;
-                    r = i;
+                    r = c;
                     b = h[w = k];
-                    t = 0;
+                    t = z;
                 }
             }
     }
