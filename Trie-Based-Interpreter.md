@@ -127,3 +127,8 @@ public class TrieArrayInterpreter {
     }
 }
 ```
+
+
+```java
+class H{void p(char[]a,int l){int w=l,r=0,d=l,k=l,n=0,t=0,b=0,i,c,q[]=new int[l+1<<9],h[]=new int[a.length];for(;r!=l;h[w]=b)if(((c=a[w++]=a[r++])-123|2)==2){if(c<'|')h[--d]=(b=0)-w;else if((i=h[d++])>0){w--;r=i;}else q[h[~i]|128]=(b=0)-i;k=w;t=0;}else{b=q[i=b|(c&=127)]+=q[i]<1?n+=256:0;if((i=q[(t=Math.max(q[t|c],129))|128])>0){h[--d]=r;r=i;b=h[w=k];t=0;}}}}
+```
